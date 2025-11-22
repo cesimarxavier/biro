@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMD Nexus | Birô de Inovação nos Municípios</title>
+    <meta name="description"
+        content="O ecossistema que conecta pesquisa aplicada do IMD/UFRN às demandas reais dos municípios através do Birô de Inovação.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Manrope & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-blue: #1E3A8A;
+            --neutral-gray: #4B5563;
+            --accent-cyan: #06B6D4;
+            --accent-green: #10B981;
+            --accent-orange: #F97316;
+        }
+
+        * {
+            font-feature-settings: "kern" 1;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .heading {
+            font-family: 'Manrope', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes gradientShift {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .gradient-animate {
+            background-size: 200% 200%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .delay-100 {
+            animation-delay: 0.1s;
+            opacity: 0;
+        }
+
+        .delay-200 {
+            animation-delay: 0.2s;
+            opacity: 0;
+        }
+
+        .delay-300 {
+            animation-delay: 0.3s;
+            opacity: 0;
+        }
+
+        .delay-400 {
+            animation-delay: 0.4s;
+            opacity: 0;
+        }
+
+        .delay-500 {
+            animation-delay: 0.5s;
+            opacity: 0;
+        }
+
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        *:focus-visible {
+            outline: 3px solid var(--accent-cyan);
+            outline-offset: 2px;
+        }
+
+        .data-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-orange);
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 4px;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--primary-blue);
+            color: white;
+            padding: 8px 16px;
+            text-decoration: none;
+            z-index: 100;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        .grid-bg {
+            background-image:
+                linear-gradient(rgba(30, 58, 138, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(30, 58, 138, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .logo-biro {
+            font-family: 'Manrope', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: -0.03em;
+        }
+
+        .logo-accent {
+            color: var(--accent-orange);
+        }
+
+        .connection-line {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(to right, #06B6D4, #10B981);
+            top: 50%;
+            left: 50%;
+            right: 0;
+            transform: translateY(-50%);
+        }
+
+        @media (max-width: 1024px) {
+            .connection-line {
+                display: none;
+            }
+        }
+    </style>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                        'heading': ['Manrope', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#1E3A8A',
+                        'neutral': '#4B5563',
+                        'accent-cyan': '#06B6D4',
+                        'accent-green': '#10B981',
+                        'accent-orange': '#F97316',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-white text-neutral-800">
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-200">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Navegação principal">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0">
+                    <a href="index.html"
+                        class="logo-biro text-primary hover:text-primary/80 transition-colors flex items-center gap-2">
+                        <span class="data-dot"></span>
+                        bir<span class="logo-accent">ô</span>
+                        <span class="text-sm font-normal text-neutral ml-2 hidden md:inline">Birô de Inovação nos
+                            Municípios</span>
+                    </a>
+                </div>
+
+                <div class="hidden lg:flex items-center space-x-1">
+                    <a href="index.html"
+                        class="px-4 py-2 text-sm font-medium text-neutral hover:text-primary transition-colors">Início</a>
+                    <a href="quem-somos.html"
+                        class="px-4 py-2 text-sm font-medium text-neutral hover:text-primary transition-colors">Quem
+                        Somos</a>
+                    <a href="areas-atuacao.html"
+                        class="px-4 py-2 text-sm font-medium text-neutral hover:text-primary transition-colors">Áreas de
+                        Atuação</a>
+                    <a href="iniciativas.html"
+                        class="px-4 py-2 text-sm font-medium text-neutral hover:text-primary transition-colors">Iniciativas</a>
+                    <a href="imd-nexus.html"
+                        class="px-4 py-2 text-sm font-medium text-primary border-b-2 border-primary">IMD Nexus</a>
+                    <a href="publicacoes.html"
+                        class="px-4 py-2 text-sm font-medium text-neutral hover:text-primary transition-colors">Publicações
+                        & Dados</a>
+                    <a href="parcerias.html"
+                        class="px-4 py-2 text-sm font-medium text-neutral hover:text-primary transition-colors">Parcerias</a>
+                    <a href="contato.html"
+                        class="px-4 py-2 text-sm font-medium text-neutral hover:text-primary transition-colors">Contato</a>
+                </div>
+
+                <div class="hidden lg:block">
+                    <a href="contato.html#diagnostico"
+                        class="inline-flex items-center px-6 py-3 bg-primary text-white font-heading font-semibold text-sm rounded-lg hover:bg-primary/90 transition-all hover:shadow-lg focus:ring-4 focus:ring-accent-cyan/30">
+                        Agendar diagnóstico
+                    </a>
+                </div>
+
+                <button class="lg:hidden p-2 text-neutral hover:text-primary" aria-label="Abrir menu"
+                    id="mobile-menu-button">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="lg:hidden hidden" id="mobile-menu">
+                <div class="px-2 pt-2 pb-3 space-y-1">
+                    <a href="index.html"
+                        class="block px-3 py-2 text-base font-medium text-neutral hover:text-primary">Início</a>
+                    <a href="quem-somos.html"
+                        class="block px-3 py-2 text-base font-medium text-neutral hover:text-primary">Quem Somos</a>
+                    <a href="areas-atuacao.html"
+                        class="block px-3 py-2 text-base font-medium text-neutral hover:text-primary">Áreas de
+                        Atuação</a>
+                    <a href="iniciativas.html"
+                        class="block px-3 py-2 text-base font-medium text-neutral hover:text-primary">Iniciativas</a>
+                    <a href="imd-nexus.html" class="block px-3 py-2 text-base font-medium text-primary bg-blue-50">IMD
+                        Nexus</a>
+                    <a href="publicacoes.html"
+                        class="block px-3 py-2 text-base font-medium text-neutral hover:text-primary">Publicações &
+                        Dados</a>
+                    <a href="parcerias.html"
+                        class="block px-3 py-2 text-base font-medium text-neutral hover:text-primary">Parcerias</a>
+                    <a href="contato.html"
+                        class="block px-3 py-2 text-base font-medium text-neutral hover:text-primary">Contato</a>
+                    <div class="pt-4 pb-2">
+                        <a href="contato.html#diagnostico"
+                            class="block w-full text-center px-4 py-3 bg-primary text-white font-semibold rounded-lg">
+                            Agendar diagnóstico
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="relative overflow-hidden grid-bg">
+            <div class="absolute inset-0 bg-gradient-to-br from-blue-50 via-white to-cyan-50 gradient-animate"></div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+                <nav class="mb-8 fade-in-up" aria-label="Breadcrumb">
+                    <ol class="flex items-center space-x-2 text-sm">
+                        <li><a href="index.html" class="text-neutral hover:text-primary transition-colors">Início</a>
+                        </li>
+                        <li><span class="text-neutral/40">/</span></li>
+                        <li><span class="text-primary font-medium">IMD Nexus</span></li>
+                    </ol>
+                </nav>
+
+                <div class="max-w-4xl">
+                    <div
+                        class="inline-flex items-center px-4 py-2 bg-primary/10 text-primary text-sm font-semibold rounded-full mb-6 fade-in-up delay-100">
+                        Ecossistema de Inovação
+                    </div>
+
+                    <h1
+                        class="text-5xl lg:text-6xl font-heading font-bold text-primary leading-tight mb-6 fade-in-up delay-200">
+                        IMD Nexus: onde academia e gestão pública se encontram
+                    </h1>
+
+                    <p class="text-xl lg:text-2xl text-neutral leading-relaxed fade-in-up delay-300">
+                        O ecossistema que conecta 15+ grupos de pesquisa, laboratórios de ponta e formação continuada às
+                        demandas reais dos municípios através do Birô de Inovação.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- O que é o IMD Nexus -->
+        <section class="py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-4xl lg:text-5xl font-heading font-bold text-primary mb-6">
+                            O que é o IMD Nexus?
+                        </h2>
+                        <div class="space-y-4 text-lg text-neutral leading-relaxed">
+                            <p>
+                                O <strong class="text-primary">IMD Nexus</strong> é o ecossistema de inovação que
+                                integra a excelência acadêmica do Instituto Metrópole Digital da UFRN com as
+                                necessidades práticas da gestão pública municipal.
+                            </p>
+                            <p>
+                                Através desta ponte institucional, o Birô tem acesso a infraestrutura de pesquisa
+                                avançada, conhecimento científico de ponta e capacidade técnica para desenvolver
+                                soluções com rigor metodológico e impacto mensurável.
+                            </p>
+                            <p>
+                                Não é apenas um laboratório ou um programa — é um <strong class="text-primary">modelo de
+                                    colaboração</strong> que garante que toda solução implementada pelo Birô tenha
+                                fundamento científico, seja tecnicamente sólida e esteja alinhada com o estado da arte
+                                em inovação pública.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="relative">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-br from-primary/10 to-accent-cyan/10 rounded-3xl transform rotate-3">
+                        </div>
+                        <div class="relative bg-white p-8 rounded-2xl border border-gray-200 shadow-2xl">
+                            <div class="grid grid-cols-2 gap-6">
+                                <div class="text-center p-6 bg-gradient-to-br from-blue-50 to-white rounded-xl">
+                                    <div class="text-5xl font-heading font-bold text-primary mb-2">15+</div>
+                                    <div class="text-sm text-neutral">Grupos de Pesquisa</div>
+                                </div>
+                                <div class="text-center p-6 bg-gradient-to-br from-cyan-50 to-white rounded-xl">
+                                    <div class="text-5xl font-heading font-bold text-accent-cyan mb-2">8</div>
+                                    <div class="text-sm text-neutral">Laboratórios</div>
+                                </div>
+                                <div class="text-center p-6 bg-gradient-to-br from-green-50 to-white rounded-xl">
+                                    <div class="text-5xl font-heading font-bold text-accent-green mb-2">120+</div>
+                                    <div class="text-sm text-neutral">Pesquisadores</div>
+                                </div>
+                                <div class="text-center p-6 bg-gradient-to-br from-orange-50 to-white rounded-xl">
+                                    <div class="text-5xl font-heading font-bold text-accent-orange mb-2">500+</div>
+                                    <div class="text-sm text-neutral">Publicações/ano</div>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 p-4 bg-primary/5 rounded-lg text-center">
+                                <p class="text-sm font-semibold text-primary">Infraestrutura avaliada em R$ 45 milhões
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Três pilares do Nexus -->
+        <section class="py-24 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center mb-16">
+                    <h2 class="text-4xl lg:text-5xl font-heading font-bold text-primary mb-6">
+                        Três pilares que sustentam o ecossistema
+                    </h2>
+                    <p class="text-xl text-neutral leading-relaxed">
+                        A conexão entre IMD e Birô se materializa através de três dimensões complementares e integradas.
+                    </p>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-8">
+                    <!-- Pilar 1: Pesquisa Aplicada -->
+                    <div class="bg-white p-8 rounded-2xl border border-gray-200 hover-lift">
+                        <div class="w-16 h-16 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
+                            <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z">
+                                </path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-heading font-bold text-primary mb-4">Pesquisa Aplicada</h3>
+                        <p class="text-neutral leading-relaxed mb-6">
+                            Acesso direto a 15+ grupos de pesquisa especializados em IA, IoT, blockchain, ciência de
+                            dados e sistemas complexos, garantindo que toda solução tenha fundamento científico.
+                        </p>
+                        <div class="space-y-3">
+                            <div class="flex items-start gap-3">
+                                <span class="data-dot mt-2"></span>
+                                <span class="text-sm text-neutral">Validação metodológica rigorosa</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="data-dot mt-2"></span>
+                                <span class="text-sm text-neutral">Prototipagem rápida e testes controlados</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="data-dot mt-2"></span>
+                                <span class="text-sm text-neutral">Publicação de resultados em periódicos</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pilar 2: Laboratórios -->
+                    <div class="bg-white p-8 rounded-2xl border border-gray-200 hover-lift">
+                        <div class="w-16 h-16 bg-accent-cyan/10 rounded-xl flex items-center justify-center mb-6">
+                            <svg class="w-8 h-8 text-accent-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z">
+                                </path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-heading font-bold text-accent-cyan mb-4">Laboratórios Especializados
+                        </h3>
+                        <p class="text-neutral leading-relaxed mb-6">
+                            Infraestrutura de datacenter, rede 5G experimental, ambiente de testes IoT e laboratórios de
+                            usabilidade para desenvolvimento e validação de soluções.
+                        </p>
+                        <div class="space-y-3">
+                            <div class="flex items-start gap-3">
+                                <span class="data-dot bg-accent-cyan mt-2"></span>
+                                <span class="text-sm text-neutral">Datacenter de alto desempenho (100TB+)</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="data-dot bg-accent-cyan mt-2"></span>
+                                <span class="text-sm text-neutral">Testbed 5G e rede SDN experimental</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="data-dot bg-accent-cyan mt-2"></span>
+                                <span class="text-sm text-neutral">Lab de UX com eye-tracking e biosensores</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pilar 3: Capacitação -->
+                    <div class="bg-white p-8 rounded-2xl border border-gray-200 hover-lift">
+                        <div class="w-16 h-16 bg-accent-green/10 rounded-xl flex items-center justify-center mb-6">
+                            <svg class="w-8 h-8 text-accent-green" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253">
+                                </path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-heading font-bold text-accent-green mb-4">Capacitação Continuada</h3>
+                        <p class="text-neutral leading-relaxed mb-6">
+                            Programa estruturado de formação para gestores e servidores municipais em tecnologia, gestão
+                            de dados e transformação digital, com certificação reconhecida.
+                        </p>
+                        <div class="space-y-3">
+                            <div class="flex items-start gap-3">
+                                <span class="data-dot bg-accent-green mt-2"></span>
+                                <span class="text-sm text-neutral">Cursos presenciais e EAD (40-120h)</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="data-dot bg-accent-green mt-2"></span>
+                                <span class="text-sm text-neutral">Workshops práticos e mentorias técnicas</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="data-dot bg-accent-green mt-2"></span>
+                                <span class="text-sm text-neutral">Residência técnica em projetos reais</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Grupos de Pesquisa -->
+        <section class="py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mb-16">
+                    <h2 class="text-4xl lg:text-5xl font-heading font-bold text-primary mb-6">
+                        Grupos de pesquisa conectados ao Birô
+                    </h2>
+                    <p class="text-xl text-neutral leading-relaxed">
+                        Cada grupo contribui com expertise específica para desenvolver soluções tecnicamente sólidas e
+                        cientificamente fundamentadas.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Grupo 1 -->
+                    <div
+                        class="bg-gradient-to-br from-blue-50 to-white p-6 rounded-2xl border border-blue-100 hover-lift">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div
+                                class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h3 class="font-heading font-bold text-primary">Inteligência Artificial</h3>
+                        </div>
+                        <p class="text-sm text-neutral leading-relaxed mb-3">
+                            Machine learning, deep learning e NLP aplicados a análise de dados públicos e automação de
+                            processos administrativos.
+                        </p>
+                        <div class="text-xs text-neutral/60">12 pesquisadores · 3 doutores</div>
+                    </div>
+
+                    <!-- Grupo 2 -->
+                    <div
+                        class="bg-gradient-to-br from-cyan-50 to-white p-6 rounded-2xl border border-cyan-100 hover-lift">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div
+                                class="w-12 h-12 bg-accent-cyan/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-accent-cyan" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h3 class="font-heading font-bold text-accent-cyan">Sistemas Distribuídos</h3>
+                        </div>
+                        <p class="text-sm text-neutral leading-relaxed mb-3">
+                            Cloud computing, edge computing e arquiteturas escaláveis para aplicações governamentais de
+                            larga escala.
+                        </p>
+                        <div class="text-xs text-neutral/60">10 pesquisadores · 2 doutores</div>
+                    </div>
+
+                    <!-- Grupo 3 -->
+                    <div
+                        class="bg-gradient-to-br from-green-50 to-white p-6 rounded-2xl border border-green-100 hover-lift">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div
+                                class="w-12 h-12 bg-accent-green/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-accent-green" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h3 class="font-heading font-bold text-accent-green">Ciência de Dados</h3>
+                        </div>
+                        <p class="text-sm text-neutral leading-relaxed mb-3">
+                            Big data analytics, visualização de dados e business intelligence para transparência e
+                            tomada de decisão baseada em evidências.
+                        </p>
+                        <div class="text-xs text-neutral/60">15 pesquisadores · 4 doutores</div>
+                    </div>
+
+                    <!-- Grupo 4 -->
+                    <div
+                        class="bg-gradient-to-br from-orange-50 to-white p-6 rounded-2xl border border-orange-100 hover-lift">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div
+                                class="w-12 h-12 bg-accent-orange/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-accent-orange" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h3 class="font-heading font-bold text-accent-orange">Redes & IoT</h3>
+                        </div>
+                        <p class="text-sm text-neutral leading-relaxed mb-3">
+                            Internet das Coisas, redes de sensores, 5G e infraestrutura para cidades inteligentes e
+                            monitoramento urbano.
+                        </p>
+                        <div class="text-xs text-neutral/60">8 pesquisadores · 2 doutores</div>
+                    </div>
+
+                    <!-- Grupo 5 -->
+                    <div
+                        class="bg-gradient-to-br from-blue-50 to-white p-6 rounded-2xl border border-blue-100 hover-lift">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div
+                                class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h3 class="font-heading font-bold text-primary">Segurança & Blockchain</h3>
+                        </div>
+                        <p class="text-sm text-neutral leading-relaxed mb-3">
+                            Criptografia, blockchain, segurança da informação e privacidade de dados para aplicações
+                            governamentais sensíveis.
+                        </p>
+                        <div class="text-xs text-neutral/60">7 pesquisadores · 2 doutores</div>
+                    </div>
+
+                    <!-- Grupo 6 -->
+                    <div
+                        class="bg-gradient-to-br from-cyan-50 to-white p-6 rounded-2xl border border-cyan-100 hover-lift">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div
+                                class="w-12 h-12 bg-accent-cyan/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-accent-cyan" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h3 class="font-heading font-bold text-accent-cyan">Geoprocessamento</h3>
+                        </div>
+                        <p class="text-sm text-neutral leading-relaxed mb-3">
+                            GIS, sensoriamento remoto, análise espacial e modelagem territorial para planejamento urbano
+                            e gestão ambiental.
+                        </p>
+                        <div class="text-xs text-neutral/60">11 pesquisadores · 3 doutores</div>
+                    </div>
+                </div>
+
+                <div class="mt-12 text-center">
+                    <p class="text-neutral mb-6">
+                        Ao todo, <strong class="text-primary">mais de 120 pesquisadores</strong> com expertise
+                        complementar trabalham em colaboração com o Birô.
+                    </p>
+                    <a href="contato.html"
+                        class="inline-flex items-center text-primary font-heading font-semibold hover:text-primary/80 transition-colors group">
+                        Conheça todos os grupos de pesquisa
+                        <svg class="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Infraestrutura de Laboratórios -->
+        <section class="py-24 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mb-16">
+                    <h2 class="text-4xl lg:text-5xl font-heading font-bold text-primary mb-6">
+                        Infraestrutura de laboratórios
+                    </h2>
+                    <p class="text-xl text-neutral leading-relaxed">
+                        Ambiente completo para desenvolvimento, prototipagem, testes e validação de soluções
+                        tecnológicas antes da implementação em produção.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Lab 1 -->
+                    <div class="bg-white p-8 rounded-2xl border border-gray-200">
+                        <div class="flex items-start justify-between mb-6">
+                            <div>
+                                <h3 class="text-2xl font-heading font-bold text-primary mb-2">Datacenter IMD</h3>
+                                <p class="text-sm text-neutral">Infraestrutura computacional de alto desempenho</p>
+                            </div>
+                            <div
+                                class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01">
+                                    </path>
+                                </svg>
+                            </div>
+                        </div>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-3">
+                                <span class="data-dot mt-2"></span>
+                                <span class="text-neutral text-sm">120 TB de armazenamento SSD/HDD</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="data-dot mt-2"></span>
+                                <span class="text-neutral text-sm">Cluster de processamento com 512 núcleos</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="data-dot mt-2"></span>
+                                <span class="text-neutral text-sm">GPUs para deep learning (NVIDIA A100)</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="data-dot mt-2"></span>
+                                <span class="text-neutral text-sm">Ambiente de virtualização (VMware/Proxmox)</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Lab 2 -->
+                    <div class="bg-white p-8 rounded-2xl border border-gray-200">
+                        <div class="flex items-start justify-between mb-6">
+                            <div>
+                                <h3 class="text-2xl font-heading font-bold text-accent-cyan mb-2">Testbed 5G & Redes
+                                </h3>
+                                <p class="text-sm text-neutral">Ambiente experimental para IoT e comunicação</p>
+                            </div>
+                            <div
+                                class="w-14 h-14 bg-accent-cyan/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <svg class="w-7 h-7 text-accent-cyan" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0">
+                                    </path>
+                                </svg>
+                            </div>
+                        </div>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-3">
+                                <span class="data-dot bg-accent-cyan mt-2"></span>
+                                <span class="text-neutral text-sm">Core 5G standalone (Open5GS)</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="data-dot bg-accent-cyan mt-2"></span>
+                                <span class="text-neutral text-sm">Estações rádio-base programáveis (SDR)</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="data-dot bg-accent-cyan mt-2"></span>
+                                <span class="text-neutral text-sm">Rede SDN para testes de QoS</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="data-dot bg-accent-cyan mt-2"></span>
+                                <span class="text-neutral text-sm">Gateway IoT com suporte LoRaWAN/NB-IoT</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Lab 3 -->
+                    <div class="bg-white p-8 rounded-2xl border border-gray-200">
+                        <div class="flex items-start justify-between mb-6">
+                            <div>
+                                <h3 class="text-2xl font-heading font-bold text-accent-green mb-2">Lab de Usabilidade
+                                </h3>
+                                <p class="text-sm text-neutral">UX research e testes com usuários reais</p>
+                            </div>
+                            <div
+                                class="w-14 h-14 bg-accent-green/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <svg class="w-7 h-7 text-accent-green" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z">
+                                    </path>
+                                </svg>
+                            </div>
+                        </div>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-3">
+                                <span class="data-dot bg-accent-green mt-2"></span>
+                                <span class="text-neutral text-sm">Eye-tracking (Tobii Pro Spectrum)</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="data-dot bg-accent-green mt-2"></span>
+                                <span class="text-neutral text-sm">Biosensores (EDA, FC, resposta galvânica)</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="data-dot bg-accent-green mt-2"></span>
+                                <span class="text-neutral text-sm">Sala espelhada para observação</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="data-dot bg-accent-green mt-2"></span>
+                                <span class="text-neutral text-sm">Software de análise comportamental (Morae)</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Lab 4 -->
+                    <div class="bg-white p-8 rounded-2xl border border-gray-200">
+                        <div class="flex items-start justify-between mb-6">
+                            <div>
+                                <h3 class="text-2xl font-heading font-bold text-accent-orange mb-2">Lab de Geotecnologia
+                                </h3>
+                                <p class="text-sm text-neutral">Geoprocessamento e sensoriamento remoto</p>
+                            </div>
+                            <div
+                                class="w-14 h-14 bg-accent-orange/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <svg class="w-7 h-7 text-accent-orange" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
+                                    </path>
+                                </svg>
+                            </div>
+                        </div>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-3">
+                                <span class="data-dot bg-accent-orange mt-2"></span>
+                                <span class="text-neutral text-sm">Drones com câmera multiespectral</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="data-dot bg-accent-orange mt-2"></span>
+                                <span class="text-neutral text-sm">Receptor GNSS geodésico (RTK/PPK)</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="data-dot bg-accent-orange mt-2"></span>
+                                <span class="text-neutral text-sm">Software GIS completo (QGIS, ArcGIS)</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="data-dot bg-accent-orange mt-2"></span>
+                                <span class="text-neutral text-sm">Acesso a imagens satélite (Sentinel, Landsat)</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Programa de Capacitação -->
+        <section class="py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-4xl lg:text-5xl font-heading font-bold text-primary mb-6">
+                            Programa de Capacitação IMD Nexus
+                        </h2>
+                        <p class="text-xl text-neutral leading-relaxed mb-8">
+                            Formação estruturada para gestores e servidores municipais em tecnologia de gestão pública,
+                            com trilhas personalizadas e certificação reconhecida pela UFRN.
+                        </p>
+
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="flex-shrink-0 w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+                                    <span class="text-xl font-heading font-bold text-primary">01</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-heading font-bold text-primary mb-2">Trilha Gestão de Dados</h3>
+                                    <p class="text-neutral text-sm">40h · Presencial + EAD · Visualização, análise e
+                                        tomada de decisão baseada em dados públicos.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="flex-shrink-0 w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+                                    <span class="text-xl font-heading font-bold text-primary">02</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-heading font-bold text-primary mb-2">Trilha Cidades Inteligentes
+                                    </h3>
+                                    <p class="text-neutral text-sm">60h · Híbrido · IoT, sensores urbanos e integração
+                                        de sistemas de monitoramento.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="flex-shrink-0 w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+                                    <span class="text-xl font-heading font-bold text-primary">03</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-heading font-bold text-primary mb-2">Trilha Transformação Digital
+                                    </h3>
+                                    <p class="text-neutral text-sm">80h · EAD · Liderança, gestão de mudança e
+                                        implementação de plataformas digitais.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="flex-shrink-0 w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+                                    <span class="text-xl font-heading font-bold text-primary">04</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-heading font-bold text-primary mb-2">Residência Técnica</h3>
+                                    <p class="text-neutral text-sm">120h · Presencial · Imersão em projetos reais do
+                                        Birô com mentoria individualizada.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-primary to-blue-800 text-white p-10 rounded-2xl">
+                        <h3 class="text-3xl font-heading font-bold mb-6">Números do Programa</h3>
+
+                        <div class="space-y-6">
+                            <div>
+                                <div class="text-5xl font-heading font-bold mb-2">340+</div>
+                                <div class="text-blue-100">gestores capacitados desde 2023</div>
+                            </div>
+
+                            <div>
+                                <div class="text-5xl font-heading font-bold mb-2">12</div>
+                                <div class="text-blue-100">municípios com equipes certificadas</div>
+                            </div>
+
+                            <div>
+                                <div class="text-5xl font-heading font-bold mb-2">94%</div>
+                                <div class="text-blue-100">taxa de satisfação dos participantes</div>
+                            </div>
+
+                            <div>
+                                <div class="text-5xl font-heading font-bold mb-2">4,8/5</div>
+                                <div class="text-blue-100">avaliação média dos cursos</div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 pt-8 border-t border-white/20">
+                            <a href="contato.html"
+                                class="inline-flex items-center text-white font-heading font-semibold hover:text-blue-200 transition-colors">
+                                Inscreva sua equipe
+                                <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Como participar -->
+        <section class="py-24 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center mb-16">
+                    <h2 class="text-4xl lg:text-5xl font-heading font-bold text-primary mb-6">
+                        Como seu município pode participar do IMD Nexus
+                    </h2>
+                    <p class="text-xl text-neutral leading-relaxed">
+                        O ecossistema está aberto a municípios que buscam transformação digital fundamentada em pesquisa
+                        e evidências.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <div class="inline-flex items-center justify-center w-20 h-20 bg-primary/10 rounded-full mb-6">
+                            <span class="text-3xl font-heading font-bold text-primary">1</span>
+                        </div>
+                        <h3 class="text-xl font-heading font-bold text-primary mb-4">Diagnóstico inicial</h3>
+                        <p class="text-neutral leading-relaxed">
+                            Agende uma conversa gratuita de 90 minutos onde mapeamos desafios, maturidade digital e
+                            oportunidades de colaboração com o IMD.
+                        </p>
+                    </div>
+
+                    <div class="text-center">
+                        <div
+                            class="inline-flex items-center justify-center w-20 h-20 bg-accent-cyan/10 rounded-full mb-6">
+                            <span class="text-3xl font-heading font-bold text-accent-cyan">2</span>
+                        </div>
+                        <h3 class="text-xl font-heading font-bold text-accent-cyan mb-4">Plano de colaboração</h3>
+                        <p class="text-neutral leading-relaxed">
+                            Construímos juntos um plano que conecta as necessidades do município aos grupos de pesquisa
+                            e laboratórios mais adequados.
+                        </p>
+                    </div>
+
+                    <div class="text-center">
+                        <div
+                            class="inline-flex items-center justify-center w-20 h-20 bg-accent-green/10 rounded-full mb-6">
+                            <span class="text-3xl font-heading font-bold text-accent-green">3</span>
+                        </div>
+                        <h3 class="text-xl font-heading font-bold text-accent-green mb-4">Implementação integrada</h3>
+                        <p class="text-neutral leading-relaxed">
+                            O Birô executa o projeto com suporte científico do IMD, garantindo rigor metodológico e
+                            transferência de conhecimento para as equipes locais.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section
+            class="py-24 bg-gradient-to-br from-primary via-blue-800 to-primary text-white relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10">
+                <div class="absolute inset-0 grid-bg"></div>
+            </div>
+
+            <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-4xl lg:text-5xl font-heading font-bold mb-6">
+                    Conecte seu município ao IMD Nexus
+                </h2>
+                <p class="text-xl text-blue-100 mb-10 leading-relaxed max-w-2xl mx-auto">
+                    Acesso a pesquisa aplicada, laboratórios de ponta e formação continuada para transformar a gestão
+                    pública com base em evidências.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="contato.html#diagnostico"
+                        class="inline-flex items-center justify-center px-8 py-4 bg-white text-primary font-heading font-bold text-lg rounded-lg hover:bg-blue-50 transition-all hover:shadow-2xl hover:scale-105">
+                        Agendar diagnóstico gratuito
+                        <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z">
+                            </path>
+                        </svg>
+                    </a>
+                    <a href="publicacoes.html"
+                        class="inline-flex items-center justify-center px-8 py-4 bg-transparent border-2 border-white text-white font-heading font-semibold text-lg rounded-lg hover:bg-white/10 transition-all">
+                        Ver publicações científicas
+                        <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7">
+                            </path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <div class="lg:col-span-1">
+                    <div class="logo-biro text-white text-2xl mb-4 flex items-center gap-2">
+                        <span class="data-dot"></span>
+                        bir<span class="logo-accent">ô</span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        Birô de Inovação nos Municípios. Catalisador de inovação pública baseada em evidências.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#"
+                            class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-primary transition-colors"
+                            aria-label="LinkedIn">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                            </svg>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-primary transition-colors"
+                            aria-label="Twitter">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z" />
+                            </svg>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-primary transition-colors"
+                            aria-label="Instagram">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="font-heading font-bold text-white mb-4">Navegação</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="quem-somos.html" class="hover:text-white transition-colors">Quem Somos</a></li>
+                        <li><a href="areas-atuacao.html" class="hover:text-white transition-colors">Áreas de Atuação</a>
+                        </li>
+                        <li><a href="iniciativas.html" class="hover:text-white transition-colors">Iniciativas</a></li>
+                        <li><a href="imd-nexus.html" class="hover:text-white transition-colors">IMD Nexus</a></li>
+                        <li><a href="publicacoes.html" class="hover:text-white transition-colors">Publicações &
+                                Dados</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="font-heading font-bold text-white mb-4">Recursos</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#casos" class="hover:text-white transition-colors">Casos de Sucesso</a></li>
+                        <li><a href="#metodologia" class="hover:text-white transition-colors">Metodologia</a></li>
+                        <li><a href="#blog" class="hover:text-white transition-colors">Blog</a></li>
+                        <li><a href="#faq" class="hover:text-white transition-colors">FAQ</a></li>
+                        <li><a href="#documentos" class="hover:text-white transition-colors">Documentos</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="font-heading font-bold text-white mb-4">Contato</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-2">
+                            <svg class="w-5 h-5 text-accent-orange flex-shrink-0 mt-0.5" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z">
+                                </path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            <span>Instituto Metrópole Digital<br>UFRN - Natal/RN</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-accent-orange flex-shrink-0" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+                                </path>
+                            </svg>
+                            <a href="mailto:contato@biro.imd.ufrn.br"
+                                class="hover:text-white transition-colors">contato@biro.imd.ufrn.br</a>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-accent-orange flex-shrink-0" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z">
+                                </path>
+                            </svg>
+                            <a href="tel:+558499999999" class="hover:text-white transition-colors">(84) 9999-9999</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div
+                class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
+                <p class="text-gray-500">
+                    © 2025 Birô de Inovação nos Municípios. Todos os direitos reservados.
+                </p>
+                <div class="flex gap-6">
+                    <a href="#privacidade" class="hover:text-white transition-colors">Política de Privacidade</a>
+                    <a href="#acessibilidade" class="hover:text-white transition-colors">Acessibilidade</a>
+                    <a href="#imprensa" class="hover:text-white transition-colors">Imprensa</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (mobileMenuButton && mobileMenu) {
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+            mobileMenuLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && href.length > 1) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
