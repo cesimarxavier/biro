@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipe | Birô de Inovação nos Municípios</title>
+    <meta name="description"
+        content="Conheça a equipe multidisciplinar do Birô: pesquisadores, professores e especialistas em inovação pública e tecnologia.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Manrope & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-blue: #1E3A8A;
+            --neutral-gray: #4B5563;
+            --accent-cyan: #06B6D4;
+            --accent-green: #10B981;
+            --accent-orange: #F97316;
+            --accent-purple: #8B5CF6;
+            --accent-pink: #EC4899;
+        }
+
+        * {
+            font-feature-settings: "kern" 1;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .heading {
+            font-family: 'Manrope', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes gradientShift {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .gradient-animate {
+            background-size: 200% 200%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        .delay-100 {
+            animation-delay: 0.1s;
+            opacity: 0;
+        }
+
+        .delay-200 {
+            animation-delay: 0.2s;
+            opacity: 0;
+        }
+
+        .delay-300 {
+            animation-delay: 0.3s;
+            opacity: 0;
+        }
+
+        .delay-400 {
+            animation-delay: 0.4s;
+            opacity: 0;
+        }
+
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        *:focus-visible {
+            outline: 3px solid var(--accent-cyan);
+            outline-offset: 2px;
+        }
+
+        .data-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-orange);
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 4px;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--primary-blue);
+            color: white;
+            padding: 8px 16px;
+            text-decoration: none;
+            z-index: 100;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        .grid-bg {
+            background-image:
+                linear-gradient(rgba(30, 58, 138, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(30, 58, 138, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .logo-biro {
+            font-family: 'Manrope', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: -0.03em;
+        }
+
+        .logo-accent {
+            color: var(--accent-orange);
+        }
+
+        .search-input {
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            transform: scale(1.02);
+        }
+
+        .filter-dropdown {
+            position: relative;
+        }
+
+        .filter-dropdown-btn {
+            white-space: nowrap;
+        }
+
+        .filter-dropdown-btn:hover {
+            background: #F9FAFB;
+        }
+
+        .filter-dropdown-menu {
+            animation: fadeInDown 0.2s ease-out;
+        }
+
+        .filter-dropdown-menu.hidden {
+            display: none;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .filter-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.375rem 0.75rem;
+            background: var(--primary-blue);
+            color: white;
+            font-size: 0.875rem;
+            font-weight: 500;
+            border-radius: 9999px;
+            transition: all 0.2s ease;
+        }
+
+        .filter-badge:hover {
+            background: #1e40af;
+        }
+
+        .filter-badge button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            color: white;
+            transition: transform 0.2s ease;
+        }
+
+        .filter-badge button:hover {
+            transform: scale(1.2);
+        }
+
+        .filter-checkbox:checked {
+            background-color: var(--primary-blue);
+            border-color: var(--primary-blue);
+        }
+
+        .researcher-card {
+            transition: all 0.3s ease;
+            display: block;
+        }
+
+        .researcher-card.hidden {
+            display: none;
+        }
+
+        .profile-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .expertise-badge {
+            transition: all 0.2s ease;
+        }
+
+        .expertise-badge:hover {
+            transform: scale(1.1);
+        }
+
+        .results-counter {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                        'heading': ['Manrope', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#1E3A8A',
+                        'neutral': '#4B5563',
+                        'accent-cyan': '#06B6D4',
+                        'accent-green': '#10B981',
+                        'accent-orange': '#F97316',
+                        'accent-purple': '#8B5CF6',
+                        'accent-pink': '#EC4899',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-white text-neutral-800">
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-200">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Navegação principal">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0">
+                    <a href="index.html"
+                        class="logo-biro text-primary hover:text-primary/80 transition-colors flex items-center gap-2">
+                        <span class="data-dot"></span>
+                        bir<span class="logo-accent">ô</span>
+                        <span class="text-sm font-normal text-neutral ml-2 hidden md:inline">Birô de Inovação nos
+                            Municípios</span>
+                    </a>
+                </div>
+
+                <div class="hidden lg:flex items-center space-x-1">
+                    <a href="index.html"
+                        class="px-4 py-2 text-sm font-medium text-neutral hover:text-primary transition-colors">Início</a>
+                    <a href="quem-somos.html"
+                        class="px-4 py-2 text-sm font-medium text-neutral hover:text-primary transition-colors">Quem
+                        Somos</a>
+                    <a href="equipe.html"
+                        class="px-4 py-2 text-sm font-medium text-primary border-b-2 border-primary">Equipe</a>
+                    <a href="areas-atuacao.html"
+                        class="px-4 py-2 text-sm font-medium text-neutral hover:text-primary transition-colors">Áreas de
+                        Atuação</a>
+                    <a href="iniciativas.html"
+                        class="px-4 py-2 text-sm font-medium text-neutral hover:text-primary transition-colors">Iniciativas</a>
+                    <a href="imd-nexus.html"
+                        class="px-4 py-2 text-sm font-medium text-neutral hover:text-primary transition-colors">IMD
+                        Nexus</a>
+                    <a href="publicacoes.html"
+                        class="px-4 py-2 text-sm font-medium text-neutral hover:text-primary transition-colors">Publicações
+                        & Dados</a>
+                    <a href="contato.html"
+                        class="px-4 py-2 text-sm font-medium text-neutral hover:text-primary transition-colors">Contato</a>
+                </div>
+
+                <div class="hidden lg:block">
+                    <a href="contato.html#diagnostico"
+                        class="inline-flex items-center px-6 py-3 bg-primary text-white font-heading font-semibold text-sm rounded-lg hover:bg-primary/90 transition-all hover:shadow-lg focus:ring-4 focus:ring-accent-cyan/30">
+                        Agendar diagnóstico
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="relative overflow-hidden grid-bg">
+            <div class="absolute inset-0 bg-gradient-to-br from-blue-50 via-white to-purple-50 gradient-animate"></div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+                <nav class="mb-8 fade-in-up" aria-label="Breadcrumb">
+                    <ol class="flex items-center space-x-2 text-sm">
+                        <li><a href="index.html" class="text-neutral hover:text-primary transition-colors">Início</a>
+                        </li>
+                        <li><span class="text-neutral/40">/</span></li>
+                        <li><span class="text-primary font-medium">Equipe</span></li>
+                    </ol>
+                </nav>
+
+                <div class="max-w-4xl">
+                    <div
+                        class="inline-flex items-center px-4 py-2 bg-primary/10 text-primary text-sm font-semibold rounded-full mb-6 fade-in-up delay-100">
+                        Nossa Equipe
+                    </div>
+
+                    <h1
+                        class="text-5xl lg:text-6xl font-heading font-bold text-primary leading-tight mb-6 fade-in-up delay-200">
+                        Pesquisadores dedicados à transformação da gestão pública
+                    </h1>
+
+                    <p class="text-xl lg:text-2xl text-neutral leading-relaxed mb-10 fade-in-up delay-300">
+                        Conheça os especialistas multidisciplinares que desenvolvem soluções baseadas em evidências para
+                        inovação municipal no Brasil.
+                    </p>
+
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 fade-in-up delay-400">
+                        <div>
+                            <div class="text-4xl font-heading font-bold text-primary mb-1">42</div>
+                            <div class="text-sm text-neutral">Pesquisadores</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-heading font-bold text-accent-purple mb-1">18</div>
+                            <div class="text-sm text-neutral">Doutores</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-heading font-bold text-accent-cyan mb-1">12</div>
+                            <div class="text-sm text-neutral">Áreas de Expertise</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-heading font-bold text-accent-green mb-1">30+</div>
+                            <div class="text-sm text-neutral">Projetos Ativos</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search & Filters Section -->
+        <section class="py-8 bg-white border-b border-gray-200 sticky top-20 z-40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- First Row: Search, Filters, and Counter -->
+                <div class="flex flex-wrap items-center gap-4 mb-4">
+                    <!-- Search Input -->
+                    <div class="flex-1 min-w-[300px]">
+                        <div class="relative">
+                            <input type="text" id="search-input" placeholder="Buscar pesquisador..."
+                                class="search-input w-full pl-12 pr-4 py-3 rounded-lg border-2 border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 text-sm"
+                                aria-label="Campo de busca">
+                            <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-neutral/40" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Filter Dropdowns -->
+                    <div class="flex items-center gap-3">
+                        <!-- Expertise Filter Dropdown -->
+                        <div class="relative filter-dropdown">
+                            <button
+                                class="filter-dropdown-btn flex items-center gap-2 px-4 py-3 bg-white border-2 border-gray-200 rounded-lg hover:border-primary transition-all text-sm font-medium text-neutral"
+                                data-dropdown="expertise">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4">
+                                    </path>
+                                </svg>
+                                Especialização
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div
+                                class="filter-dropdown-menu hidden absolute top-full left-0 mt-2 w-64 bg-white rounded-lg shadow-xl border border-gray-200 p-3 z-50">
+                                <div class="space-y-2 max-h-64 overflow-y-auto">
+                                    <label
+                                        class="flex items-center gap-3 p-2 hover:bg-gray-50 rounded-lg cursor-pointer transition-colors">
+                                        <input type="checkbox"
+                                            class="filter-checkbox w-4 h-4 text-primary rounded border-gray-300 focus:ring-primary"
+                                            data-filter-type="expertise" data-filter-value="machine-learning"
+                                            data-filter-label="Machine Learning">
+                                        <span class="text-sm text-neutral">Machine Learning</span>
+                                    </label>
+                                    <label
+                                        class="flex items-center gap-3 p-2 hover:bg-gray-50 rounded-lg cursor-pointer transition-colors">
+                                        <input type="checkbox"
+                                            class="filter-checkbox w-4 h-4 text-primary rounded border-gray-300 focus:ring-primary"
+                                            data-filter-type="expertise" data-filter-value="iot"
+                                            data-filter-label="IoT">
+                                        <span class="text-sm text-neutral">IoT</span>
+                                    </label>
+                                    <label
+                                        class="flex items-center gap-3 p-2 hover:bg-gray-50 rounded-lg cursor-pointer transition-colors">
+                                        <input type="checkbox"
+                                            class="filter-checkbox w-4 h-4 text-primary rounded border-gray-300 focus:ring-primary"
+                                            data-filter-type="expertise" data-filter-value="data-science"
+                                            data-filter-label="Data Science">
+                                        <span class="text-sm text-neutral">Data Science</span>
+                                    </label>
+                                    <label
+                                        class="flex items-center gap-3 p-2 hover:bg-gray-50 rounded-lg cursor-pointer transition-colors">
+                                        <input type="checkbox"
+                                            class="filter-checkbox w-4 h-4 text-primary rounded border-gray-300 focus:ring-primary"
+                                            data-filter-type="expertise" data-filter-value="blockchain"
+                                            data-filter-label="Blockchain">
+                                        <span class="text-sm text-neutral">Blockchain</span>
+                                    </label>
+                                    <label
+                                        class="flex items-center gap-3 p-2 hover:bg-gray-50 rounded-lg cursor-pointer transition-colors">
+                                        <input type="checkbox"
+                                            class="filter-checkbox w-4 h-4 text-primary rounded border-gray-300 focus:ring-primary"
+                                            data-filter-type="expertise" data-filter-value="gis"
+                                            data-filter-label="GIS">
+                                        <span class="text-sm text-neutral">GIS</span>
+                                    </label>
+                                    <label
+                                        class="flex items-center gap-3 p-2 hover:bg-gray-50 rounded-lg cursor-pointer transition-colors">
+                                        <input type="checkbox"
+                                            class="filter-checkbox w-4 h-4 text-primary rounded border-gray-300 focus:ring-primary"
+                                            data-filter-type="expertise" data-filter-value="cloud"
+                                            data-filter-label="Cloud Computing">
+                                        <span class="text-sm text-neutral">Cloud Computing</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Area Filter Dropdown -->
+                        <div class="relative filter-dropdown">
+                            <button
+                                class="filter-dropdown-btn flex items-center gap-2 px-4 py-3 bg-white border-2 border-gray-200 rounded-lg hover:border-primary transition-all text-sm font-medium text-neutral"
+                                data-dropdown="area">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z">
+                                    </path>
+                                </svg>
+                                Área de Atuação
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div
+                                class="filter-dropdown-menu hidden absolute top-full left-0 mt-2 w-64 bg-white rounded-lg shadow-xl border border-gray-200 p-3 z-50">
+                                <div class="space-y-2">
+                                    <label
+                                        class="flex items-center gap-3 p-2 hover:bg-gray-50 rounded-lg cursor-pointer transition-colors">
+                                        <input type="checkbox"
+                                            class="filter-checkbox w-4 h-4 text-primary rounded border-gray-300 focus:ring-primary"
+                                            data-filter-type="area" data-filter-value="cidades-inteligentes"
+                                            data-filter-label="Cidades Inteligentes">
+                                        <span class="text-sm text-neutral">Cidades Inteligentes</span>
+                                    </label>
+                                    <label
+                                        class="flex items-center gap-3 p-2 hover:bg-gray-50 rounded-lg cursor-pointer transition-colors">
+                                        <input type="checkbox"
+                                            class="filter-checkbox w-4 h-4 text-primary rounded border-gray-300 focus:ring-primary"
+                                            data-filter-type="area" data-filter-value="gestao-territorial"
+                                            data-filter-label="Gestão Territorial">
+                                        <span class="text-sm text-neutral">Gestão Territorial</span>
+                                    </label>
+                                    <label
+                                        class="flex items-center gap-3 p-2 hover:bg-gray-50 rounded-lg cursor-pointer transition-colors">
+                                        <input type="checkbox"
+                                            class="filter-checkbox w-4 h-4 text-primary rounded border-gray-300 focus:ring-primary"
+                                            data-filter-type="area" data-filter-value="transparencia"
+                                            data-filter-label="Transparência">
+                                        <span class="text-sm text-neutral">Transparência</span>
+                                    </label>
+                                    <label
+                                        class="flex items-center gap-3 p-2 hover:bg-gray-50 rounded-lg cursor-pointer transition-colors">
+                                        <input type="checkbox"
+                                            class="filter-checkbox w-4 h-4 text-primary rounded border-gray-300 focus:ring-primary"
+                                            data-filter-type="area" data-filter-value="participacao"
+                                            data-filter-label="Participação Cidadã">
+                                        <span class="text-sm text-neutral">Participação Cidadã</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Results Counter -->
+                    <div class="ml-auto">
+                        <span class="text-sm font-semibold results-counter" id="results-counter">42 pesquisadores</span>
+                    </div>
+                </div>
+
+                <!-- Second Row: Active Filters (Badges) -->
+                <div id="active-filters-row" class="hidden pt-4 border-t border-gray-100">
+                    <div class="flex items-center gap-3 flex-wrap">
+                        <span class="text-sm font-semibold text-neutral">Filtros ativos:</span>
+                        <div id="active-filters-container" class="flex items-center gap-2 flex-wrap"></div>
+                        <button id="clear-all-filters"
+                            class="text-sm text-primary hover:text-primary/80 font-medium transition-colors">
+                            Limpar tudo
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Grid -->
+        <section class="py-16 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div id="team-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                    <!-- Researcher Card 1 -->
+                    <article
+                        class="researcher-card bg-white rounded-2xl border border-gray-200 overflow-hidden hover-lift"
+                        data-expertise="machine-learning data-science" data-area="cidades-inteligentes"
+                        data-name="João Silva" data-projects="mobilidade cadastro">
+                        <div class="relative h-64 bg-gradient-to-br from-primary to-blue-600">
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <span class="text-8xl font-heading font-bold text-white opacity-30">JS</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="mb-4">
+                                <h3 class="text-xl font-heading font-bold text-primary mb-1">Dr. João Silva</h3>
+                                <p class="text-sm text-neutral mb-2">Professor Associado | Doutor em Ciência da
+                                    Computação</p>
+                                <p class="text-xs text-neutral/70">IMD/UFRN</p>
+                            </div>
+
+                            <div class="mb-4">
+                                <h4 class="text-xs font-semibold text-neutral uppercase tracking-wide mb-2">Áreas de
+                                    Pesquisa</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    <span
+                                        class="expertise-badge px-3 py-1 bg-purple-100 text-purple-700 text-xs font-medium rounded-full">Machine
+                                        Learning</span>
+                                    <span
+                                        class="expertise-badge px-3 py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded-full">Otimização</span>
+                                    <span
+                                        class="expertise-badge px-3 py-1 bg-cyan-100 text-cyan-700 text-xs font-medium rounded-full">Sistemas
+                                        Inteligentes</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-4 border-t border-gray-100">
+                                <a href="iniciativas.html"
+                                    class="flex items-center justify-between text-sm font-semibold text-primary hover:text-primary/80 transition-colors group">
+                                    <span>8 projetos participados</span>
+                                    <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none"
+                                        stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M9 5l7 7-7 7"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Researcher Card 2 -->
+                    <article
+                        class="researcher-card bg-white rounded-2xl border border-gray-200 overflow-hidden hover-lift"
+                        data-expertise="iot cloud" data-area="cidades-inteligentes gestao-territorial"
+                        data-name="Maria Costa" data-projects="iluminacao mobilidade">
+                        <div class="relative h-64 bg-gradient-to-br from-accent-cyan to-cyan-600">
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <span class="text-8xl font-heading font-bold text-white opacity-30">MC</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="mb-4">
+                                <h3 class="text-xl font-heading font-bold text-accent-cyan mb-1">Dra. Maria Costa</h3>
+                                <p class="text-sm text-neutral mb-2">Professora Adjunta | Doutora em Engenharia Elétrica
+                                </p>
+                                <p class="text-xs text-neutral/70">IMD/UFRN</p>
+                            </div>
+
+                            <div class="mb-4">
+                                <h4 class="text-xs font-semibold text-neutral uppercase tracking-wide mb-2">Áreas de
+                                    Pesquisa</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    <span
+                                        class="expertise-badge px-3 py-1 bg-cyan-100 text-cyan-700 text-xs font-medium rounded-full">IoT</span>
+                                    <span
+                                        class="expertise-badge px-3 py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded-full">Sensores</span>
+                                    <span
+                                        class="expertise-badge px-3 py-1 bg-purple-100 text-purple-700 text-xs font-medium rounded-full">Redes</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-4 border-t border-gray-100">
+                                <a href="iniciativas.html"
+                                    class="flex items-center justify-between text-sm font-semibold text-accent-cyan hover:text-accent-cyan/80 transition-colors group">
+                                    <span>6 projetos participados</span>
+                                    <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none"
+                                        stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M9 5l7 7-7 7"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Researcher Card 3 -->
+                    <article
+                        class="researcher-card bg-white rounded-2xl border border-gray-200 overflow-hidden hover-lift"
+                        data-expertise="gis data-science" data-area="gestao-territorial" data-name="Pedro Oliveira"
+                        data-projects="cadastro plano-diretor">
+                        <div class="relative h-64 bg-gradient-to-br from-accent-green to-green-600">
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <span class="text-8xl font-heading font-bold text-white opacity-30">PO</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="mb-4">
+                                <h3 class="text-xl font-heading font-bold text-accent-green mb-1">Dr. Pedro Oliveira
+                                </h3>
+                                <p class="text-sm text-neutral mb-2">Professor Adjunto | Doutor em Geografia</p>
+                                <p class="text-xs text-neutral/70">IMD/UFRN</p>
+                            </div>
+
+                            <div class="mb-4">
+                                <h4 class="text-xs font-semibold text-neutral uppercase tracking-wide mb-2">Áreas de
+                                    Pesquisa</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    <span
+                                        class="expertise-badge px-3 py-1 bg-green-100 text-green-700 text-xs font-medium rounded-full">GIS</span>
+                                    <span
+                                        class="expertise-badge px-3 py-1 bg-cyan-100 text-cyan-700 text-xs font-medium rounded-full">Geoprocessamento</span>
+                                    <span
+                                        class="expertise-badge px-3 py-1 bg-orange-100 text-orange-700 text-xs font-medium rounded-full">Cartografia</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-4 border-t border-gray-100">
+                                <a href="iniciativas.html"
+                                    class="flex items-center justify-between text-sm font-semibold text-accent-green hover:text-accent-green/80 transition-colors group">
+                                    <span>5 projetos participados</span>
+                                    <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none"
+                                        stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M9 5l7 7-7 7"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Researcher Card 4 -->
+                    <article
+                        class="researcher-card bg-white rounded-2xl border border-gray-200 overflow-hidden hover-lift"
+                        data-expertise="blockchain data-science" data-area="transparencia" data-name="Ana Ferreira"
+                        data-projects="transparencia compras">
+                        <div class="relative h-64 bg-gradient-to-br from-accent-orange to-orange-600">
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <span class="text-8xl font-heading font-bold text-white opacity-30">AF</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="mb-4">
+                                <h3 class="text-xl font-heading font-bold text-accent-orange mb-1">Dra. Ana Ferreira
+                                </h3>
+                                <p class="text-sm text-neutral mb-2">Professora Assistente | Doutora em Sistemas de
+                                    Informação</p>
+                                <p class="text-xs text-neutral/70">IMD/UFRN</p>
+                            </div>
+
+                            <div class="mb-4">
+                                <h4 class="text-xs font-semibold text-neutral uppercase tracking-wide mb-2">Áreas de
+                                    Pesquisa</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    <span
+                                        class="expertise-badge px-3 py-1 bg-purple-100 text-purple-700 text-xs font-medium rounded-full">Blockchain</span>
+                                    <span
+                                        class="expertise-badge px-3 py-1 bg-orange-100 text-orange-700 text-xs font-medium rounded-full">Transparência</span>
+                                    <span
+                                        class="expertise-badge px-3 py-1 bg-pink-100 text-pink-700 text-xs font-medium rounded-full">Analytics</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-4 border-t border-gray-100">
+                                <a href="iniciativas.html"
+                                    class="flex items-center justify-between text-sm font-semibold text-accent-orange hover:text-accent-orange/80 transition-colors group">
+                                    <span>4 projetos participados</span>
+                                    <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none"
+                                        stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M9 5l7 7-7 7"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Researcher Card 5 -->
+                    <article
+                        class="researcher-card bg-white rounded-2xl border border-gray-200 overflow-hidden hover-lift"
+                        data-expertise="machine-learning data-science" data-area="participacao"
+                        data-name="Rafael Santos" data-projects="ouvidoria participacao">
+                        <div class="relative h-64 bg-gradient-to-br from-accent-purple to-purple-600">
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <span class="text-8xl font-heading font-bold text-white opacity-30">RS</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="mb-4">
+                                <h3 class="text-xl font-heading font-bold text-accent-purple mb-1">Dr. Rafael Santos
+                                </h3>
+                                <p class="text-sm text-neutral mb-2">Pesquisador Sênior | Doutor em Inteligência
+                                    Artificial</p>
+                                <p class="text-xs text-neutral/70">IMD/UFRN</p>
+                            </div>
+
+                            <div class="mb-4">
+                                <h4 class="text-xs font-semibold text-neutral uppercase tracking-wide mb-2">Áreas de
+                                    Pesquisa</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    <span
+                                        class="expertise-badge px-3 py-1 bg-purple-100 text-purple-700 text-xs font-medium rounded-full">NLP</span>
+                                    <span
+                                        class="expertise-badge px-3 py-1 bg-pink-100 text-pink-700 text-xs font-medium rounded-full">Deep
+                                        Learning</span>
+                                    <span
+                                        class="expertise-badge px-3 py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded-full">Análise
+                                        Sentimento</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-4 border-t border-gray-100">
+                                <a href="iniciativas.html"
+                                    class="flex items-center justify-between text-sm font-semibold text-accent-purple hover:text-accent-purple/80 transition-colors group">
+                                    <span>7 projetos participados</span>
+                                    <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none"
+                                        stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M9 5l7 7-7 7"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Researcher Card 6 -->
+                    <article
+                        class="researcher-card bg-white rounded-2xl border border-gray-200 overflow-hidden hover-lift"
+                        data-expertise="cloud data-science" data-area="cidades-inteligentes" data-name="Larissa Costa"
+                        data-projects="mobilidade dashboard">
+                        <div class="relative h-64 bg-gradient-to-br from-pink-400 to-pink-600">
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <span class="text-8xl font-heading font-bold text-white opacity-30">LC</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="mb-4">
+                                <h3 class="text-xl font-heading font-bold text-pink-600 mb-1">Ma. Larissa Costa</h3>
+                                <p class="text-sm text-neutral mb-2">Pesquisadora | Mestre em Ciência da Computação</p>
+                                <p class="text-xs text-neutral/70">IMD/UFRN</p>
+                            </div>
+
+                            <div class="mb-4">
+                                <h4 class="text-xs font-semibold text-neutral uppercase tracking-wide mb-2">Áreas de
+                                    Pesquisa</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    <span
+                                        class="expertise-badge px-3 py-1 bg-cyan-100 text-cyan-700 text-xs font-medium rounded-full">Cloud
+                                        Computing</span>
+                                    <span
+                                        class="expertise-badge px-3 py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded-full">DevOps</span>
+                                    <span
+                                        class="expertise-badge px-3 py-1 bg-green-100 text-green-700 text-xs font-medium rounded-full">Infraestrutura</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-4 border-t border-gray-100">
+                                <a href="iniciativas.html"
+                                    class="flex items-center justify-between text-sm font-semibold text-pink-600 hover:text-pink-600/80 transition-colors group">
+                                    <span>3 projetos participados</span>
+                                    <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none"
+                                        stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M9 5l7 7-7 7"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- Empty State -->
+                <div id="empty-state" class="hidden text-center py-32">
+                    <div class="inline-flex items-center justify-center w-20 h-20 bg-gray-100 rounded-full mb-6">
+                        <svg class="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold text-neutral mb-2">Nenhum pesquisador encontrado</h3>
+                    <p class="text-neutral">Tente ajustar os filtros ou buscar por outros termos.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section
+            class="py-24 bg-gradient-to-br from-primary via-blue-800 to-primary text-white relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10">
+                <div class="absolute inset-0 grid-bg"></div>
+            </div>
+
+            <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-4xl lg:text-5xl font-heading font-bold mb-6">
+                    Quer trabalhar conosco?
+                </h2>
+                <p class="text-xl text-blue-100 mb-10 leading-relaxed max-w-2xl mx-auto">
+                    Estamos sempre em busca de pesquisadores e especialistas apaixonados por transformar a gestão
+                    pública através da tecnologia.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="contato.html#carreiras"
+                        class="inline-flex items-center justify-center px-8 py-4 bg-white text-primary font-heading font-bold text-lg rounded-lg hover:bg-blue-50 transition-all hover:shadow-2xl hover:scale-105">
+                        Ver oportunidades
+                        <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+                            </path>
+                        </svg>
+                    </a>
+                    <a href="contato.html"
+                        class="inline-flex items-center justify-center px-8 py-4 bg-transparent border-2 border-white text-white font-heading font-semibold text-lg rounded-lg hover:bg-white/10 transition-all">
+                        Entre em contato
+                        <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+                            </path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <div class="lg:col-span-1">
+                    <div class="logo-biro text-white text-2xl mb-4 flex items-center gap-2">
+                        <span class="data-dot"></span>
+                        bir<span class="logo-accent">ô</span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Birô de Inovação nos Municípios. Catalisador de inovação pública baseada em evidências.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="font-heading font-bold text-white mb-4">Navegação</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="quem-somos.html" class="hover:text-white transition-colors">Quem Somos</a></li>
+                        <li><a href="equipe.html" class="hover:text-white transition-colors">Equipe</a></li>
+                        <li><a href="areas-atuacao.html" class="hover:text-white transition-colors">Áreas de Atuação</a>
+                        </li>
+                        <li><a href="iniciativas.html" class="hover:text-white transition-colors">Iniciativas</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="font-heading font-bold text-white mb-4">Recursos</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="imd-nexus.html" class="hover:text-white transition-colors">IMD Nexus</a></li>
+                        <li><a href="publicacoes.html" class="hover:text-white transition-colors">Publicações &
+                                Dados</a></li>
+                        <li><a href="parcerias.html" class="hover:text-white transition-colors">Parcerias</a></li>
+                        <li><a href="contato.html" class="hover:text-white transition-colors">Contato</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="font-heading font-bold text-white mb-4">Contato</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-2">
+                            <svg class="w-5 h-5 text-accent-orange flex-shrink-0 mt-0.5" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z">
+                                </path>
+                            </svg>
+                            <span>Instituto Metrópole Digital<br>UFRN - Natal/RN</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-accent-orange flex-shrink-0" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+                                </path>
+                            </svg>
+                            <a href="/cdn-cgi/l/email-protection#25464a4b5144514a65474c574a0b4c48410b5043574b0b4757"
+                                class="hover:text-white transition-colors"><span class="__cf_email__"
+                                    data-cfemail="31525e5f4550455e715358435e1f585c551f4457435f1f5343">[email&#160;protected]</span></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 text-center text-sm text-gray-500">
+                <p>© 2025 Birô de Inovação nos Municípios. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+    <script>
+        // Search and filter functionality
+        const searchInput = document.getElementById('search-input');
+        const researcherCards = document.querySelectorAll('.researcher-card');
+        const resultsCounter = document.getElementById('results-counter');
+        const emptyState = document.getElementById('empty-state');
+        const teamGrid = document.getElementById('team-grid');
+        const activeFiltersRow = document.getElementById('active-filters-row');
+        const activeFiltersContainer = document.getElementById('active-filters-container');
+        const clearAllFiltersBtn = document.getElementById('clear-all-filters');
+
+        // Dropdown functionality
+        const filterDropdowns = document.querySelectorAll('.filter-dropdown');
+        const filterCheckboxes = document.querySelectorAll('.filter-checkbox');
+
+        let activeFilters = {
+            expertise: [],
+            area: []
+        };
+
+        // Toggle dropdown menus
+        filterDropdowns.forEach(dropdown => {
+            const btn = dropdown.querySelector('.filter-dropdown-btn');
+            const menu = dropdown.querySelector('.filter-dropdown-menu');
+
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+
+                // Close other dropdowns
+                filterDropdowns.forEach(otherDropdown => {
+                    if (otherDropdown !== dropdown) {
+                        otherDropdown.querySelector('.filter-dropdown-menu').classList.add('hidden');
+                    }
+                });
+
+                // Toggle current dropdown
+                menu.classList.toggle('hidden');
+            });
+        });
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.filter-dropdown')) {
+                document.querySelectorAll('.filter-dropdown-menu').forEach(menu => {
+                    menu.classList.add('hidden');
+                });
+            }
+        });
+
+        // Handle filter checkbox changes
+        filterCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', (e) => {
+                const filterType = checkbox.dataset.filterType;
+                const filterValue = checkbox.dataset.filterValue;
+                const filterLabel = checkbox.dataset.filterLabel;
+
+                if (checkbox.checked) {
+                    // Add filter
+                    if (!activeFilters[filterType].includes(filterValue)) {
+                        activeFilters[filterType].push(filterValue);
+                        addFilterBadge(filterType, filterValue, filterLabel);
+                    }
+                } else {
+                    // Remove filter
+                    activeFilters[filterType] = activeFilters[filterType].filter(f => f !== filterValue);
+                    removeFilterBadge(filterType, filterValue);
+                }
+
+                updateActiveFiltersDisplay();
+                applyFilters();
+            });
+        });
+
+        // Add filter badge
+        function addFilterBadge(filterType, filterValue, filterLabel) {
+            const badge = document.createElement('div');
+            badge.className = 'filter-badge';
+            badge.dataset.filterType = filterType;
+            badge.dataset.filterValue = filterValue;
+            badge.innerHTML = `
+                <span>${filterLabel}</span>
+                <button type="button" aria-label="Remover filtro ${filterLabel}">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            `;
+
+            // Add click handler to remove button
+            badge.querySelector('button').addEventListener('click', () => {
+                removeFilter(filterType, filterValue);
+            });
+
+            activeFiltersContainer.appendChild(badge);
+        }
+
+        // Remove filter badge
+        function removeFilterBadge(filterType, filterValue) {
+            const badge = activeFiltersContainer.querySelector(`[data-filter-type="${filterType}"][data-filter-value="${filterValue}"]`);
+            if (badge) {
+                badge.remove();
+            }
+        }
+
+        // Remove filter (called when clicking badge X)
+        function removeFilter(filterType, filterValue) {
+            // Update activeFilters
+            activeFilters[filterType] = activeFilters[filterType].filter(f => f !== filterValue);
+
+            // Uncheck the checkbox
+            const checkbox = document.querySelector(`.filter-checkbox[data-filter-type="${filterType}"][data-filter-value="${filterValue}"]`);
+            if (checkbox) {
+                checkbox.checked = false;
+            }
+
+            // Remove badge
+            removeFilterBadge(filterType, filterValue);
+
+            updateActiveFiltersDisplay();
+            applyFilters();
+        }
+
+        // Clear all filters
+        clearAllFiltersBtn.addEventListener('click', () => {
+            activeFilters = {
+                expertise: [],
+                area: []
+            };
+
+            // Uncheck all checkboxes
+            filterCheckboxes.forEach(checkbox => {
+                checkbox.checked = false;
+            });
+
+            // Clear badges
+            activeFiltersContainer.innerHTML = '';
+
+            updateActiveFiltersDisplay();
+            applyFilters();
+        });
+
+        // Update active filters row visibility
+        function updateActiveFiltersDisplay() {
+            const hasFilters = activeFilters.expertise.length > 0 || activeFilters.area.length > 0;
+
+            if (hasFilters) {
+                activeFiltersRow.classList.remove('hidden');
+            } else {
+                activeFiltersRow.classList.add('hidden');
+            }
+        }
+
+        // Search input handler
+        searchInput.addEventListener('input', (e) => {
+            applyFilters();
+        });
+
+        // Apply all filters
+        function applyFilters() {
+            const searchTerm = searchInput.value.toLowerCase();
+            let visibleCount = 0;
+
+            researcherCards.forEach(card => {
+                const name = card.dataset.name.toLowerCase();
+                const expertise = card.dataset.expertise.toLowerCase();
+                const area = card.dataset.area.toLowerCase();
+                const projects = card.dataset.projects.toLowerCase();
+
+                // Check search term
+                const matchesSearch = !searchTerm ||
+                    name.includes(searchTerm) ||
+                    expertise.includes(searchTerm) ||
+                    area.includes(searchTerm) ||
+                    projects.includes(searchTerm);
+
+                // Check expertise filters (OR logic - match any selected expertise)
+                const matchesExpertise = activeFilters.expertise.length === 0 ||
+                    activeFilters.expertise.some(filter => expertise.includes(filter));
+
+                // Check area filters (OR logic - match any selected area)
+                const matchesArea = activeFilters.area.length === 0 ||
+                    activeFilters.area.some(filter => area.includes(filter));
+
+                // Show/hide card (AND logic between filter types)
+                if (matchesSearch && matchesExpertise && matchesArea) {
+                    card.classList.remove('hidden');
+                    visibleCount++;
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            // Update counter
+            resultsCounter.textContent = `${visibleCount} pesquisador${visibleCount !== 1 ? 'es' : ''}`;
+
+            // Show/hide empty state
+            if (visibleCount === 0) {
+                emptyState.classList.remove('hidden');
+                teamGrid.classList.add('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+                teamGrid.classList.remove('hidden');
+            }
+        }
+    </script>
