@@ -211,50 +211,41 @@
 <body class="bg-white text-neutral-800">
     <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
 
-    <!-- Header -->
+
+    <!-- Header (sticky) -->
     <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-200">
         <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Navegação principal">
             <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
                 <div class="flex-shrink-0">
-                    <a href="index.html"
+                    <a href="#"
                         class="logo-biro text-primary hover:text-primary/80 transition-colors flex items-center gap-2">
-                        <span class="data-dot"></span>
-                        bir<span class="logo-accent">ô</span>
-                        <span class="text-sm font-normal text-neutral ml-2 hidden md:inline">Birô de Inovação nos
-                            Municípios</span>
+                        <img src="assets/img/logo.svg" class="h-10" alt="">
                     </a>
                 </div>
 
+                <!-- Desktop Menu -->
                 <div class="hidden lg:flex items-center space-x-1">
-                    <a href="index.html"
-                        class="px-4 py-2 text-sm font-medium text-neutral hover:text-primary transition-colors">Início</a>
                     <a href="quem-somos.html"
                         class="px-4 py-2 text-sm font-medium text-neutral hover:text-primary transition-colors">Quem
                         Somos</a>
-                    <a href="areas-atuacao.html"
+                    <a href="areas-de-atuacao.html"
                         class="px-4 py-2 text-sm font-medium text-neutral hover:text-primary transition-colors">Áreas de
                         Atuação</a>
-                    <a href="iniciativas.html"
+                    <a href="iniativas.html"
                         class="px-4 py-2 text-sm font-medium text-neutral hover:text-primary transition-colors">Iniciativas</a>
                     <a href="imd-nexus.html"
                         class="px-4 py-2 text-sm font-medium text-neutral hover:text-primary transition-colors">IMD
                         Nexus</a>
-                    <a href="publicacoes.html"
+                    <a href="publicacoes-e-dados.html"
                         class="px-4 py-2 text-sm font-medium text-neutral hover:text-primary transition-colors">Publicações
                         & Dados</a>
                     <a href="parcerias.html"
-                        class="px-4 py-2 text-sm font-medium text-primary border-b-2 border-primary">Parcerias</a>
-                    <a href="contato.html"
-                        class="px-4 py-2 text-sm font-medium text-neutral hover:text-primary transition-colors">Contato</a>
+                        class="px-4 py-2 text-sm font-medium text-neutral hover:text-primary transition-colors">Parcerias</a>
                 </div>
 
-                <div class="hidden lg:block">
-                    <a href="contato.html#diagnostico"
-                        class="inline-flex items-center px-6 py-3 bg-primary text-white font-heading font-semibold text-sm rounded-lg hover:bg-primary/90 transition-all hover:shadow-lg focus:ring-4 focus:ring-accent-cyan/30">
-                        Agendar diagnóstico
-                    </a>
-                </div>
 
+                <!-- Mobile menu button -->
                 <button class="lg:hidden p-2 text-neutral hover:text-primary" aria-label="Abrir menu"
                     id="mobile-menu-button">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -264,32 +255,24 @@
                 </button>
             </div>
 
+            <!-- Mobile Menu -->
             <div class="lg:hidden hidden" id="mobile-menu">
                 <div class="px-2 pt-2 pb-3 space-y-1">
-                    <a href="index.html"
-                        class="block px-3 py-2 text-base font-medium text-neutral hover:text-primary">Início</a>
+
                     <a href="quem-somos.html"
                         class="block px-3 py-2 text-base font-medium text-neutral hover:text-primary">Quem Somos</a>
-                    <a href="areas-atuacao.html"
-                        class="block px-3 py-2 text-base font-medium text-neutral hover:text-primary">Áreas de
-                        Atuação</a>
-                    <a href="iniciativas.html"
+                    <a href="areas-de-atuacao.html"
+                        class="block px-3 py-2 text-base font-medium text-neutral hover:text-primary">Áreas
+                        de Atuação</a>
+                    <a href="iniativas.html"
                         class="block px-3 py-2 text-base font-medium text-neutral hover:text-primary">Iniciativas</a>
                     <a href="imd-nexus.html"
                         class="block px-3 py-2 text-base font-medium text-neutral hover:text-primary">IMD Nexus</a>
-                    <a href="publicacoes.html"
+                    <a href="publicacoes-e-dados.html"
                         class="block px-3 py-2 text-base font-medium text-neutral hover:text-primary">Publicações &
                         Dados</a>
                     <a href="parcerias.html"
-                        class="block px-3 py-2 text-base font-medium text-primary bg-blue-50">Parcerias</a>
-                    <a href="contato.html"
-                        class="block px-3 py-2 text-base font-medium text-neutral hover:text-primary">Contato</a>
-                    <div class="pt-4 pb-2">
-                        <a href="contato.html#diagnostico"
-                            class="block w-full text-center px-4 py-3 bg-primary text-white font-semibold rounded-lg">
-                            Agendar diagnóstico
-                        </a>
-                    </div>
+                        class="block px-3 py-2 text-base font-medium text-neutral hover:text-primary">Parcerias</a>
                 </div>
             </div>
         </nav>
@@ -708,14 +691,14 @@
                     </div>
 
                     <div class="bg-white p-8 rounded-2xl border border-gray-200 hover-lift">
-                        <div class="w-14 h-14 bg-accent-cyan/10 rounded-xl flex items-center justify-center mb-6">
-                            <svg class="w-7 h-7 text-accent-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
+                            <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253">
                                 </path>
                             </svg>
                         </div>
-                        <h3 class="text-xl font-heading font-bold text-accent-cyan mb-3">Acesso a Pesquisa</h3>
+                        <h3 class="text-xl font-heading font-bold text-primary mb-3">Acesso a Pesquisa</h3>
                         <p class="text-neutral text-sm leading-relaxed">
                             Colaboração direta com grupos de pesquisa do IMD, acesso a laboratórios e participação em
                             estudos aplicados.
@@ -723,15 +706,14 @@
                     </div>
 
                     <div class="bg-white p-8 rounded-2xl border border-gray-200 hover-lift">
-                        <div class="w-14 h-14 bg-accent-green/10 rounded-xl flex items-center justify-center mb-6">
-                            <svg class="w-7 h-7 text-accent-green" fill="none" stroke="currentColor"
-                                viewBox="0 0 24 24">
+                        <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
+                            <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z">
                                 </path>
                             </svg>
                         </div>
-                        <h3 class="text-xl font-heading font-bold text-accent-green mb-3">Prioridade em Editais</h3>
+                        <h3 class="text-xl font-heading font-bold text-primary mb-3">Prioridade em Editais</h3>
                         <p class="text-neutral text-sm leading-relaxed">
                             Parceiros têm prioridade em chamadas públicas, acesso antecipado a oportunidades de
                             financiamento e co-autoria em propostas.
@@ -739,15 +721,14 @@
                     </div>
 
                     <div class="bg-white p-8 rounded-2xl border border-gray-200 hover-lift">
-                        <div class="w-14 h-14 bg-accent-orange/10 rounded-xl flex items-center justify-center mb-6">
-                            <svg class="w-7 h-7 text-accent-orange" fill="none" stroke="currentColor"
-                                viewBox="0 0 24 24">
+                        <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
+                            <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z">
                                 </path>
                             </svg>
                         </div>
-                        <h3 class="text-xl font-heading font-bold text-accent-orange mb-3">Rede de Contatos</h3>
+                        <h3 class="text-xl font-heading font-bold text-primary mb-3">Rede de Contatos</h3>
                         <p class="text-neutral text-sm leading-relaxed">
                             Conexão com gestores públicos, outros parceiros estratégicos e participação em eventos
                             exclusivos da rede Birô-IMD.
@@ -770,14 +751,14 @@
                     </div>
 
                     <div class="bg-white p-8 rounded-2xl border border-gray-200 hover-lift">
-                        <div class="w-14 h-14 bg-accent-cyan/10 rounded-xl flex items-center justify-center mb-6">
-                            <svg class="w-7 h-7 text-accent-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
+                            <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z">
                                 </path>
                             </svg>
                         </div>
-                        <h3 class="text-xl font-heading font-bold text-accent-cyan mb-3">Divulgação Conjunta</h3>
+                        <h3 class="text-xl font-heading font-bold text-primary mb-3">Divulgação Conjunta</h3>
                         <p class="text-neutral text-sm leading-relaxed">
                             Co-branding em materiais de comunicação, cases de sucesso compartilhados e menção em
                             apresentações institucionais.
@@ -812,22 +793,20 @@
                     </div>
 
                     <div class="text-center">
-                        <div
-                            class="inline-flex items-center justify-center w-20 h-20 bg-accent-cyan/10 rounded-full mb-6">
-                            <span class="text-3xl font-heading font-bold text-accent-cyan">2</span>
+                        <div class="inline-flex items-center justify-center w-20 h-20 bg-primary/10 rounded-full mb-6">
+                            <span class="text-3xl font-heading font-bold text-primary">2</span>
                         </div>
-                        <h3 class="text-xl font-heading font-bold text-accent-cyan mb-4">Reunião de Alinhamento</h3>
+                        <h3 class="text-xl font-heading font-bold text-primary mb-4">Reunião de Alinhamento</h3>
                         <p class="text-neutral leading-relaxed">
                             Agenda com nossa equipe para entender expectativas, recursos disponíveis e objetivos mútuos.
                         </p>
                     </div>
 
                     <div class="text-center">
-                        <div
-                            class="inline-flex items-center justify-center w-20 h-20 bg-accent-green/10 rounded-full mb-6">
-                            <span class="text-3xl font-heading font-bold text-accent-green">3</span>
+                        <div class="inline-flex items-center justify-center w-20 h-20 bg-primary/10 rounded-full mb-6">
+                            <span class="text-3xl font-heading font-bold text-primary">3</span>
                         </div>
-                        <h3 class="text-xl font-heading font-bold text-accent-green mb-4">Plano de Colaboração</h3>
+                        <h3 class="text-xl font-heading font-bold text-primary mb-4">Plano de Colaboração</h3>
                         <p class="text-neutral leading-relaxed">
                             Construímos juntos um plano com entregas, prazos, responsabilidades e KPIs de
                             acompanhamento.
@@ -835,11 +814,10 @@
                     </div>
 
                     <div class="text-center">
-                        <div
-                            class="inline-flex items-center justify-center w-20 h-20 bg-accent-orange/10 rounded-full mb-6">
-                            <span class="text-3xl font-heading font-bold text-accent-orange">4</span>
+                        <div class="inline-flex items-center justify-center w-20 h-20 bg-primary/10 rounded-full mb-6">
+                            <span class="text-3xl font-heading font-bold text-primary">4</span>
                         </div>
-                        <h3 class="text-xl font-heading font-bold text-accent-orange mb-4">Formalização</h3>
+                        <h3 class="text-xl font-heading font-bold text-primary mb-4">Formalização</h3>
                         <p class="text-neutral leading-relaxed">
                             Assinatura de termo de cooperação técnica ou convênio, seguindo tramitação institucional
                             necessária.
@@ -851,7 +829,7 @@
 
         <!-- CTA Section -->
         <section
-            class="py-24 bg-gradient-to-br from-primary via-blue-800 to-primary text-white relative overflow-hidden">
+            class="hidden py-24 bg-gradient-to-br from-primary via-blue-800 to-primary text-white relative overflow-hidden">
             <div class="absolute inset-0 opacity-10">
                 <div class="absolute inset-0 grid-bg"></div>
             </div>
@@ -895,8 +873,7 @@
             <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
                 <div class="lg:col-span-1">
                     <div class="logo-biro text-white text-2xl mb-4 flex items-center gap-2">
-                        <span class="data-dot"></span>
-                        bir<span class="logo-accent">ô</span>
+                        <img src="assets/img/logo.svg" alt="">
                     </div>
                     <p class="text-gray-400 text-sm leading-relaxed mb-4">
                         Birô de Inovação nos Municípios. Catalisador de inovação pública baseada em evidências.
@@ -933,20 +910,21 @@
                     <h3 class="font-heading font-bold text-white mb-4">Navegação</h3>
                     <ul class="space-y-3 text-sm">
                         <li><a href="quem-somos.html" class="hover:text-white transition-colors">Quem Somos</a></li>
-                        <li><a href="areas-atuacao.html" class="hover:text-white transition-colors">Áreas de Atuação</a>
-                        </li>
-                        <li><a href="iniciativas.html" class="hover:text-white transition-colors">Iniciativas</a></li>
-                        <li><a href="imd-nexus.html" class="hover:text-white transition-colors">IMD Nexus</a></li>
-                        <li><a href="publicacoes.html" class="hover:text-white transition-colors">Publicações &
-                                Dados</a></li>
+                        <li><a href="areas-de-atuacao.html" class="hover:text-white transition-colors">Áreas de
+                                Atuação</a></li>
+                        <li><a href="iniativas.html" class="hover:text-white transition-colors">Iniciativas</a></li>
+                        <li><a href="parcerias.html" class="hover:text-white transition-colors">Parcerias</a></li>
+                        <li><a href="equipe.html" class="hover:text-white transition-colors">Equipe</a></li>
                     </ul>
                 </div>
 
                 <div>
                     <h3 class="font-heading font-bold text-white mb-4">Recursos</h3>
                     <ul class="space-y-3 text-sm">
+                        <li><a href="imd-nexus.html" class="hover:text-white transition-colors">IMD Nexus</a></li>
+                        <li><a href="publicacoes-e-dados.html" class="hover:text-white transition-colors">Publicações &
+                                Dados</a></li>
                         <li><a href="#casos" class="hover:text-white transition-colors">Casos de Sucesso</a></li>
-                        <li><a href="#metodologia" class="hover:text-white transition-colors">Metodologia</a></li>
                         <li><a href="#blog" class="hover:text-white transition-colors">Blog</a></li>
                         <li><a href="#faq" class="hover:text-white transition-colors">FAQ</a></li>
                         <li><a href="#documentos" class="hover:text-white transition-colors">Documentos</a></li>

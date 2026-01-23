@@ -221,49 +221,40 @@
 <body class="bg-white text-neutral-800">
     <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
 
-    <!-- Header -->
+    <!-- Header (sticky) -->
     <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-200">
         <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Navegação principal">
             <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
                 <div class="flex-shrink-0">
-                    <a href="index.html"
+                    <a href="#"
                         class="logo-biro text-primary hover:text-primary/80 transition-colors flex items-center gap-2">
-                        <span class="data-dot"></span>
-                        bir<span class="logo-accent">ô</span>
-                        <span class="text-sm font-normal text-neutral ml-2 hidden md:inline">Birô de Inovação nos
-                            Municípios</span>
+                        <img src="assets/img/logo.svg" class="h-10" alt="">
                     </a>
                 </div>
 
+                <!-- Desktop Menu -->
                 <div class="hidden lg:flex items-center space-x-1">
-                    <a href="index.html"
-                        class="px-4 py-2 text-sm font-medium text-neutral hover:text-primary transition-colors">Início</a>
                     <a href="quem-somos.html"
                         class="px-4 py-2 text-sm font-medium text-neutral hover:text-primary transition-colors">Quem
                         Somos</a>
-                    <a href="areas-atuacao.html"
+                    <a href="areas-de-atuacao.html"
                         class="px-4 py-2 text-sm font-medium text-neutral hover:text-primary transition-colors">Áreas de
                         Atuação</a>
-                    <a href="iniciativas.html"
+                    <a href="iniativas.html"
                         class="px-4 py-2 text-sm font-medium text-neutral hover:text-primary transition-colors">Iniciativas</a>
                     <a href="imd-nexus.html"
-                        class="px-4 py-2 text-sm font-medium text-primary border-b-2 border-primary">IMD Nexus</a>
-                    <a href="publicacoes.html"
+                        class="px-4 py-2 text-sm font-medium text-neutral hover:text-primary transition-colors">IMD
+                        Nexus</a>
+                    <a href="publicacoes-e-dados.html"
                         class="px-4 py-2 text-sm font-medium text-neutral hover:text-primary transition-colors">Publicações
                         & Dados</a>
                     <a href="parcerias.html"
                         class="px-4 py-2 text-sm font-medium text-neutral hover:text-primary transition-colors">Parcerias</a>
-                    <a href="contato.html"
-                        class="px-4 py-2 text-sm font-medium text-neutral hover:text-primary transition-colors">Contato</a>
                 </div>
 
-                <div class="hidden lg:block">
-                    <a href="contato.html#diagnostico"
-                        class="inline-flex items-center px-6 py-3 bg-primary text-white font-heading font-semibold text-sm rounded-lg hover:bg-primary/90 transition-all hover:shadow-lg focus:ring-4 focus:ring-accent-cyan/30">
-                        Agendar diagnóstico
-                    </a>
-                </div>
 
+                <!-- Mobile menu button -->
                 <button class="lg:hidden p-2 text-neutral hover:text-primary" aria-label="Abrir menu"
                     id="mobile-menu-button">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -273,32 +264,24 @@
                 </button>
             </div>
 
+            <!-- Mobile Menu -->
             <div class="lg:hidden hidden" id="mobile-menu">
                 <div class="px-2 pt-2 pb-3 space-y-1">
-                    <a href="index.html"
-                        class="block px-3 py-2 text-base font-medium text-neutral hover:text-primary">Início</a>
+
                     <a href="quem-somos.html"
                         class="block px-3 py-2 text-base font-medium text-neutral hover:text-primary">Quem Somos</a>
-                    <a href="areas-atuacao.html"
-                        class="block px-3 py-2 text-base font-medium text-neutral hover:text-primary">Áreas de
-                        Atuação</a>
-                    <a href="iniciativas.html"
+                    <a href="areas-de-atuacao.html"
+                        class="block px-3 py-2 text-base font-medium text-neutral hover:text-primary">Áreas
+                        de Atuação</a>
+                    <a href="iniativas.html"
                         class="block px-3 py-2 text-base font-medium text-neutral hover:text-primary">Iniciativas</a>
-                    <a href="imd-nexus.html" class="block px-3 py-2 text-base font-medium text-primary bg-blue-50">IMD
-                        Nexus</a>
-                    <a href="publicacoes.html"
+                    <a href="imd-nexus.html"
+                        class="block px-3 py-2 text-base font-medium text-neutral hover:text-primary">IMD Nexus</a>
+                    <a href="publicacoes-e-dados.html"
                         class="block px-3 py-2 text-base font-medium text-neutral hover:text-primary">Publicações &
                         Dados</a>
                     <a href="parcerias.html"
                         class="block px-3 py-2 text-base font-medium text-neutral hover:text-primary">Parcerias</a>
-                    <a href="contato.html"
-                        class="block px-3 py-2 text-base font-medium text-neutral hover:text-primary">Contato</a>
-                    <div class="pt-4 pb-2">
-                        <a href="contato.html#diagnostico"
-                            class="block w-full text-center px-4 py-3 bg-primary text-white font-semibold rounded-lg">
-                            Agendar diagnóstico
-                        </a>
-                    </div>
                 </div>
             </div>
         </nav>
@@ -1000,7 +983,7 @@
 
         <!-- CTA Section -->
         <section
-            class="py-24 bg-gradient-to-br from-primary via-blue-800 to-primary text-white relative overflow-hidden">
+            class="hidden py-24 bg-gradient-to-br from-primary via-blue-800 to-primary text-white relative overflow-hidden">
             <div class="absolute inset-0 opacity-10">
                 <div class="absolute inset-0 grid-bg"></div>
             </div>
@@ -1043,8 +1026,7 @@
             <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
                 <div class="lg:col-span-1">
                     <div class="logo-biro text-white text-2xl mb-4 flex items-center gap-2">
-                        <span class="data-dot"></span>
-                        bir<span class="logo-accent">ô</span>
+                        <img src="assets/img/logo.svg" alt="">
                     </div>
                     <p class="text-gray-400 text-sm leading-relaxed mb-4">
                         Birô de Inovação nos Municípios. Catalisador de inovação pública baseada em evidências.
@@ -1081,20 +1063,21 @@
                     <h3 class="font-heading font-bold text-white mb-4">Navegação</h3>
                     <ul class="space-y-3 text-sm">
                         <li><a href="quem-somos.html" class="hover:text-white transition-colors">Quem Somos</a></li>
-                        <li><a href="areas-atuacao.html" class="hover:text-white transition-colors">Áreas de Atuação</a>
-                        </li>
-                        <li><a href="iniciativas.html" class="hover:text-white transition-colors">Iniciativas</a></li>
-                        <li><a href="imd-nexus.html" class="hover:text-white transition-colors">IMD Nexus</a></li>
-                        <li><a href="publicacoes.html" class="hover:text-white transition-colors">Publicações &
-                                Dados</a></li>
+                        <li><a href="areas-de-atuacao.html" class="hover:text-white transition-colors">Áreas de
+                                Atuação</a></li>
+                        <li><a href="iniativas.html" class="hover:text-white transition-colors">Iniciativas</a></li>
+                        <li><a href="parcerias.html" class="hover:text-white transition-colors">Parcerias</a></li>
+                        <li><a href="equipe.html" class="hover:text-white transition-colors">Equipe</a></li>
                     </ul>
                 </div>
 
                 <div>
                     <h3 class="font-heading font-bold text-white mb-4">Recursos</h3>
                     <ul class="space-y-3 text-sm">
+                        <li><a href="imd-nexus.html" class="hover:text-white transition-colors">IMD Nexus</a></li>
+                        <li><a href="publicacoes-e-dados.html" class="hover:text-white transition-colors">Publicações &
+                                Dados</a></li>
                         <li><a href="#casos" class="hover:text-white transition-colors">Casos de Sucesso</a></li>
-                        <li><a href="#metodologia" class="hover:text-white transition-colors">Metodologia</a></li>
                         <li><a href="#blog" class="hover:text-white transition-colors">Blog</a></li>
                         <li><a href="#faq" class="hover:text-white transition-colors">FAQ</a></li>
                         <li><a href="#documentos" class="hover:text-white transition-colors">Documentos</a></li>
