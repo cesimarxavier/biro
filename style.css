@@ -1,0 +1,14 @@
+/*
+Theme Name: Birô de Inovação nos Municípios
+Theme URI: https://biro.imd.ufrn.br
+Author: IMD/UFRN
+Description: Tema modular de alta performance baseado em Craft Design.
+Version: 1.0.0
+Text Domain: biro-theme
+*/
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom CSS classes (Animações, Grids) migrados do HTML original */
